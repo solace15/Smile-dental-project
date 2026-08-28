@@ -1,0 +1,34 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}Audit Logs - Smile Dental Admin{% endblock %}
+{% block page_title %}Audit Logs{% endblock %}
+{% block breadcrumb %}<span>Admin</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Logs</span>{% endblock %}
+
+{% block content %}
+<div class="section-header"><div><h2 class="section-title">Audit Logs</h2><p class="section-subtitle">Track all system and user actions</p></div></div>
+<div class="filters" style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
+  <select class="filter-select"><option>All Actions</option><option>Login</option><option>Data Change</option><option>Security</option></select>
+  <select class="filter-select"><option>All Users</option><option>Admin</option><option>Staff</option></select>
+  <input type="date" class="filter-select" value="{% now 'Y-m-d' %}">
+</div>
+<div class="glass-card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Target</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.timestamp|date:"Y-m-d H:i" }}</td>
+          <td>{{ log.user.get_full_name|default:log.user.username|default:"System" }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.target }}</td>
+          <td><span class="badge {% if log.status == 'success' %}badge-success{% elif log.status == 'warning' %}badge-warning{% else %}badge-danger{% endif %}">{{ log.status }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="empty-state">No audit logs found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

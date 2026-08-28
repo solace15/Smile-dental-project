@@ -1,0 +1,38 @@
+{% extends "clinic/base.html" %}
+
+{% block title %}Appointments - Smile Dental Clinic{% endblock %}
+{% block page_title %}Appointments{% endblock %}
+{% block breadcrumb %}<span>Clinic</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Appointments</span>{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div><h2 class="section-title">Appointments</h2><p class="section-subtitle">Manage and schedule patient appointments</p></div>
+  <button class="btn btn-primary btn-sm" onclick="openModal('New Appointment','<p>Form would go here</p>')"><i data-lucide="plus" style="width:16px;height:16px;"></i> New Appointment</button>
+</div>
+<div class="filters" style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
+  <select class="filter-select"><option>All Status</option><option>Confirmed</option><option>Pending</option><option>Cancelled</option></select>
+  <select class="filter-select"><option>All Services</option><option>Cleaning</option><option>Root Canal</option><option>Whitening</option></select>
+  <input type="date" class="filter-select" value="{% now 'Y-m-d' %}">
+</div>
+<div class="glass-card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Patient</th><th>Service</th><th>Time</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for a in appointments %}
+        <tr>
+          <td><div class="table-user"><div class="table-avatar">{{ a.patient.avatar_initials }}</div><span class="table-user-name">{{ a.patient.name }}</span></div></td>
+          <td>{{ a.service }}</td>
+          <td>{{ a.time_display }}</td>
+          <td>{{ a.duration }}</td>
+          <td><span class="badge {% if a.status == 'confirmed' %}badge-success{% else %}badge-warning{% endif %}">{{ a.status }}</span></td>
+          <td><button class="icon-btn btn-sm" onclick="openModal('Edit','<p>Edit {{ a.patient.name }}</p>')"><i data-lucide="more-horizontal" style="width:16px;height:16px;"></i></button></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="empty-state">No appointments found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

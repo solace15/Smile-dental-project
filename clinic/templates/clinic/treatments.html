@@ -1,0 +1,29 @@
+{% extends "clinic/base.html" %}
+
+{% block title %}Treatments - Smile Dental Clinic{% endblock %}
+{% block page_title %}Treatments{% endblock %}
+{% block breadcrumb %}<span>Clinic</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Treatments</span>{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div><h2 class="section-title">Treatments</h2><p class="section-subtitle">Browse and manage available treatments</p></div>
+  <button class="btn btn-primary btn-sm" onclick="openModal('New Treatment','<p>Treatment form</p>')"><i data-lucide="plus" style="width:16px;height:16px;"></i> Add Treatment</button>
+</div>
+<div class="treatment-grid">
+  {% for t in treatments %}
+  <div class="treatment-card" onclick="openModal('{{ t.name }}','<p>{{ t.description }}</p><p><strong>Price:</strong> {{ t.formatted_price }}</p><p><strong>Duration:</strong> {{ t.duration }}</p>')">
+    <div class="treatment-img"><i data-lucide="{{ t.icon }}" style="width:40px;height:40px;"></i></div>
+    <div class="treatment-body">
+      <div style="font-weight:700;font-size:1rem;margin-bottom:0.35rem;color:var(--text);">{{ t.name }}</div>
+      <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:1rem;line-height:1.5;">{{ t.description }}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-size:1.1rem;font-weight:800;color:var(--primary);">{{ t.formatted_price }}</div>
+        <div style="font-size:0.75rem;color:var(--text-light);display:flex;align-items:center;gap:0.25rem;"><i data-lucide="clock" style="width:14px;height:14px;"></i> {{ t.duration }}</div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="empty-state" style="grid-column:1/-1;">No treatments available</div>
+  {% endfor %}
+</div>
+{% endblock %}

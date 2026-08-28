@@ -1,0 +1,42 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}Analytics - Smile Dental Admin{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+{% block breadcrumb %}<span>Admin</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Analytics</span>{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div><h2 class="section-title">Analytics</h2><p class="section-subtitle">Deep insights across the network</p></div>
+  <select class="filter-select"><option>Last 30 Days</option><option>Last 90 Days</option><option>This Year</option></select>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+  <div class="glass-card">
+    <div class="card-header"><div class="card-title"><i data-lucide="trending-up" style="width:18px;height:18px;"></i> Patient Growth</div></div>
+    <div class="chart-container"><canvas id="adminGrowthChart"></canvas></div>
+  </div>
+  <div class="glass-card">
+    <div class="card-header"><div class="card-title"><i data-lucide="pie-chart" style="width:18px;height:18px;"></i> Revenue by Clinic</div></div>
+    <div class="chart-container"><canvas id="adminRevenuePieChart"></canvas></div>
+  </div>
+</div>
+<div class="glass-card">
+  <div class="card-header"><div class="card-title"><i data-lucide="bar-chart-2" style="width:18px;height:18px;"></i> Treatment Volume</div></div>
+  <div class="chart-container"><canvas id="adminTreatmentChart"></canvas></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const growthLabels = {{ growth_labels|safe }};
+const growthData = {{ growth_data|safe }};
+const revenueLabels = {{ revenue_labels|safe }};
+const revenueData = {{ revenue_data|safe }};
+const treatmentLabels = {{ treatment_labels|safe }};
+const treatmentData = {{ treatment_data|safe }};
+document.addEventListener('DOMContentLoaded', function() {
+  initAdminGrowthChart(growthLabels, growthData);
+  initAdminRevenuePieChart(revenueLabels, revenueData);
+  initAdminTreatmentChart(treatmentLabels, treatmentData);
+});
+</script>
+{% endblock %}

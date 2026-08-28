@@ -1,0 +1,47 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}System Health - Smile Dental Admin{% endblock %}
+{% block page_title %}System Health{% endblock %}
+{% block breadcrumb %}<span>Admin</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>System</span>{% endblock %}
+
+{% block content %}
+<div class="section-header"><div><h2 class="section-title">System Health</h2><p class="section-subtitle">Monitor platform performance</p></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.5rem;">
+  <div class="glass-card" style="text-align:center;">
+    <div class="progress-ring" style="margin:0 auto 1rem;">
+      <svg width="120" height="120" viewBox="0 0 120 120"><circle class="progress-ring-bg" cx="60" cy="60" r="52"/><circle class="progress-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="32.67"/></svg>
+      <div class="progress-text"><div class="progress-value">90%</div><div class="progress-label">Uptime</div></div>
+    </div>
+    <div style="font-size:0.8rem;color:var(--text-secondary);">Server Uptime</div>
+  </div>
+  <div class="glass-card" style="text-align:center;">
+    <div class="progress-ring" style="margin:0 auto 1rem;">
+      <svg width="120" height="120" viewBox="0 0 120 120"><circle class="progress-ring-bg" cx="60" cy="60" r="52"/><circle class="progress-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="65.35"/></svg>
+      <div class="progress-text"><div class="progress-value">80%</div><div class="progress-label">Capacity</div></div>
+    </div>
+    <div style="font-size:0.8rem;color:var(--text-secondary);">Database Capacity</div>
+  </div>
+  <div class="glass-card" style="text-align:center;">
+    <div class="progress-ring" style="margin:0 auto 1rem;">
+      <svg width="120" height="120" viewBox="0 0 120 120"><circle class="progress-ring-bg" cx="60" cy="60" r="52"/><circle class="progress-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="16.34"/></svg>
+      <div class="progress-text"><div class="progress-value">95%</div><div class="progress-label">Secure</div></div>
+    </div>
+    <div style="font-size:0.8rem;color:var(--text-secondary);">Security Score</div>
+  </div>
+</div>
+<div class="glass-card">
+  <div class="card-header"><div class="card-title"><i data-lucide="server" style="width:18px;height:18px;"></i> System Logs</div></div>
+  <div class="activity-item">
+    <div class="activity-icon" style="background:rgba(34,197,94,0.1);color:var(--success);"><i data-lucide="check-circle" style="width:18px;height:18px;"></i></div>
+    <div style="flex:1;"><div style="font-size:0.875rem;color:var(--text);">Database backup completed successfully</div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.25rem;">Today, 03:00 AM</div></div>
+  </div>
+  <div class="activity-item">
+    <div class="activity-icon" style="background:rgba(56,189,248,0.1);color:#38bdf8;"><i data-lucide="refresh-cw" style="width:18px;height:18px;"></i></div>
+    <div style="flex:1;"><div style="font-size:0.875rem;color:var(--text);">System update v2.4.1 deployed</div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.25rem;">Yesterday, 11:30 PM</div></div>
+  </div>
+  <div class="activity-item">
+    <div class="activity-icon" style="background:rgba(245,158,11,0.1);color:var(--accent);"><i data-lucide="alert-triangle" style="width:18px;height:18px;"></i></div>
+    <div style="flex:1;"><div style="font-size:0.875rem;color:var(--text);">High memory usage detected on Kampala server</div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.25rem;">Aug 23, 2026 - 02:15 PM</div></div>
+  </div>
+</div>
+{% endblock %}

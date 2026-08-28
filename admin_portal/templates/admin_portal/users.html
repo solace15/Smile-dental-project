@@ -1,0 +1,35 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}User Directory - Smile Dental Admin{% endblock %}
+{% block page_title %}User Directory{% endblock %}
+{% block breadcrumb %}<span>Admin</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Users</span>{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div><h2 class="section-title">User Directory</h2><p class="section-subtitle">Manage staff across all clinics</p></div>
+  <button class="btn btn-primary btn-sm" onclick="openModal('New User','<p>User creation form</p>')"><i data-lucide="plus" style="width:16px;height:16px;"></i> Add User</button>
+</div>
+<div class="filters" style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
+  <div class="search-box" style="width:300px;"><i data-lucide="search"></i><input type="text" placeholder="Search users..." style="width:100%;"></div>
+  <select class="filter-select"><option>All Roles</option><option>Dentist</option><option>Hygienist</option><option>Receptionist</option><option>Admin</option></select>
+</div>
+<div class="glass-card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><div class="table-user"><div class="table-avatar">{{ u.avatar_initials }}</div><div class="table-user-info"><span class="table-user-name">{{ u.get_full_name|default:u.username }}</span><span class="table-user-email">{{ u.email }}</span></div></div></td>
+          <td>{{ u.get_role_display }}</td>
+          <td><span class="badge {% if u.is_active %}badge-success{% else %}badge-outline{% endif %}">{% if u.is_active %}active{% else %}inactive{% endif %}</span></td>
+          <td><button class="icon-btn btn-sm" onclick="openModal('Edit User','<p>Edit form for {{ u.get_full_name|default:u.username }}</p>')"><i data-lucide="more-horizontal" style="width:16px;height:16px;"></i></button></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="empty-state">No users found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

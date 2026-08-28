@@ -1,0 +1,109 @@
+{% extends "clinic/base.html" %}
+
+{% block title %}Dashboard - Smile Dental Clinic{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block breadcrumb %}<span>Clinic</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Overview</span>{% endblock %}
+
+{% block content %}
+<div class="quick-actions" style="display:flex;gap:0.75rem;margin-bottom:2rem;">
+  <div class="quick-action" onclick="openModal('New Appointment','<p>Appointment booking form would appear here.</p>')">
+    <div class="quick-action-icon" style="background:rgba(13,148,136,0.1);color:var(--primary);"><i data-lucide="calendar-plus" style="width:20px;height:20px;"></i></div>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--text);">New Appointment</span>
+  </div>
+  <div class="quick-action" onclick="openModal('New Patient','<p>Patient registration form would appear here.</p>')">
+    <div class="quick-action-icon" style="background:rgba(245,158,11,0.1);color:var(--accent);"><i data-lucide="user-plus" style="width:20px;height:20px;"></i></div>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--text);">New Patient</span>
+  </div>
+  <div class="quick-action" onclick="openModal('Create Invoice','<p>Invoice creation form would appear here.</p>')">
+    <div class="quick-action-icon" style="background:rgba(34,197,94,0.1);color:var(--success);"><i data-lucide="file-plus" style="width:20px;height:20px;"></i></div>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--text);">Create Invoice</span>
+  </div>
+  <div class="quick-action" onclick="showToast('Daily report generated','success')">
+    <div class="quick-action-icon" style="background:rgba(239,68,68,0.1);color:var(--danger);"><i data-lucide="file-text" style="width:20px;height:20px;"></i></div>
+    <span style="font-size:0.85rem;font-weight:600;color:var(--text);">Daily Report</span>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(13,148,136,0.1);color:var(--primary);"><i data-lucide="users" style="width:22px;height:22px;"></i></div>
+    <div class="stat-value count-up" data-target="{{ stats.total_patients }}">0</div>
+    <div class="stat-label">Total Patients</div>
+    <div class="stat-change" style="color:var(--success);background:rgba(34,197,94,0.1);"><i data-lucide="trending-up" style="width:12px;height:12px;"></i> +12% this month</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:var(--accent);"><i data-lucide="calendar-check" style="width:22px;height:22px;"></i></div>
+    <div class="stat-value count-up" data-target="{{ stats.appointments_today }}">0</div>
+    <div class="stat-label">Appointments Today</div>
+    <div class="stat-change" style="color:var(--success);background:rgba(34,197,94,0.1);"><i data-lucide="trending-up" style="width:12px;height:12px;"></i> +5% vs yesterday</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(34,197,94,0.1);color:var(--success);"><i data-lucide="dollar-sign" style="width:22px;height:22px;"></i></div>
+    <div class="stat-value count-up" data-target="{{ stats.revenue_today|floatformat:0 }}">0</div>
+    <div class="stat-label">Revenue Today</div>
+    <div class="stat-change" style="color:var(--success);background:rgba(34,197,94,0.1);"><i data-lucide="trending-up" style="width:12px;height:12px;"></i> +8% this week</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(239,68,68,0.1);color:var(--danger);"><i data-lucide="alert-circle" style="width:22px;height:22px;"></i></div>
+    <div class="stat-value count-up" data-target="{{ stats.pending_approvals }}">0</div>
+    <div class="stat-label">Pending Approvals</div>
+    <div class="stat-change" style="color:var(--danger);background:rgba(239,68,68,0.1);"><i data-lucide="trending-down" style="width:12px;height:12px;"></i> -2 from yesterday</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+  <div class="glass-card">
+    <div class="card-header">
+      <div class="card-title"><i data-lucide="activity" style="width:18px;height:18px;"></i> Revenue Overview</div>
+      <select class="filter-select"><option>This Week</option><option>This Month</option><option>This Year</option></select>
+    </div>
+    <div class="chart-container"><canvas id="clinicRevenueChart"></canvas></div>
+  </div>
+  <div class="glass-card">
+    <div class="card-header"><div class="card-title"><i data-lucide="calendar-days" style="width:18px;height:18px;"></i> {% now "F Y" %}</div></div>
+    <div class="calendar-widget" id="clinicCalendar"></div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+  <div class="glass-card">
+    <div class="card-header">
+      <div class="card-title"><i data-lucide="clock" style="width:18px;height:18px;"></i> Today's Schedule</div>
+      <a href="{% url 'clinic:appointments' %}" class="btn btn-sm btn-secondary">View All</a>
+    </div>
+    {% for appt in appointments %}
+    <div class="appt-card" onclick="openModal('Appointment Details','<p><strong>Patient:</strong> {{ appt.patient.name }}</p><p><strong>Service:</strong> {{ appt.service }}</p><p><strong>Time:</strong> {{ appt.time_display }}</p><p><strong>Duration:</strong> {{ appt.duration }}</p>')">
+      <div class="appt-time"><div class="appt-time-hour">{{ appt.time_display }}</div><div style="font-size:0.65rem;color:var(--text-light);text-transform:uppercase;">{{ appt.time|date:"A" }}</div></div>
+      <div class="appt-divider {% if appt.status == 'confirmed' %}confirmed{% else %}pending{% endif %}"></div>
+      <div style="flex:1;"><div style="font-weight:600;color:var(--text);font-size:0.9rem;">{{ appt.patient.name }}</div><div style="font-size:0.8rem;color:var(--text-secondary);">{{ appt.service }}</div></div>
+      <span class="badge {% if appt.status == 'confirmed' %}badge-success{% else %}badge-warning{% endif %}">{{ appt.status }}</span>
+    </div>
+    {% empty %}
+    <div class="empty-state">No appointments today</div>
+    {% endfor %}
+  </div>
+  <div class="glass-card">
+    <div class="card-header"><div class="card-title"><i data-lucide="bell" style="width:18px;height:18px;"></i> Recent Activity</div></div>
+    {% for act in activities %}
+    <div class="activity-item">
+      <div class="activity-icon" style="background:rgba(13,148,136,0.1);color:var(--primary);"><i data-lucide="{% if act.action_type == 'appointment' %}calendar-plus{% elif act.action_type == 'payment' %}check-circle{% elif act.action_type == 'patient' %}user-plus{% else %}alert-triangle{% endif %}" style="width:18px;height:18px;"></i></div>
+      <div style="flex:1;"><div style="font-size:0.875rem;color:var(--text);">{{ act.title }}</div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.25rem;">{{ act.timestamp|timesince }} ago</div></div>
+    </div>
+    {% empty %}
+    <div class="empty-state">No recent activity</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const revenueLabels = {{ revenue_labels|safe }};
+const revenueData = {{ revenue_data|safe }};
+document.addEventListener('DOMContentLoaded', function() {
+  initClinicRevenueChart(revenueLabels, revenueData);
+  renderClinicCalendar();
+  animateCounters();
+});
+</script>
+{% endblock %}

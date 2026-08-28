@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<div id="clinicPortal">
+  <div class="app-shell">
+    <aside class="sidebar" id="clinicSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-icon"><img src="{% static 'patient/smile-mark.png' %}" alt=""></div>
+        <div>
+          <div class="sidebar-logo-text">Smile Dental</div>
+          <div class="sidebar-logo-sub">{{ clinic.name|default:"Smile Dental" }}</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Practice</div>
+          <a href="{% url 'clinic:dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a href="{% url 'clinic:appointments' %}" class="nav-item {% if request.resolver_match.url_name == 'appointments' %}active{% endif %}"><i data-lucide="calendar-days"></i><span>Appointments</span></a>
+          <a href="{% url 'clinic:patients' %}" class="nav-item {% if request.resolver_match.url_name == 'patients' %}active{% endif %}"><i data-lucide="users"></i><span>Patients</span></a>
+          <a href="{% url 'clinic:treatments' %}" class="nav-item {% if request.resolver_match.url_name == 'treatments' %}active{% endif %}"><i data-lucide="heart-pulse"></i><span>Treatments</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Finance</div>
+          <a href="{% url 'clinic:billing' %}" class="nav-item {% if request.resolver_match.url_name == 'billing' %}active{% endif %}"><i data-lucide="credit-card"></i><span>Billing</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">System</div>
+          <a href="{% url 'clinic:settings' %}" class="nav-item {% if request.resolver_match.url_name == 'settings' %}active{% endif %}"><i data-lucide="settings"></i><span>Settings</span></a>
+          <a href="{% url 'accounts:logout' %}" class="nav-item"><i data-lucide="log-out"></i><span>Sign Out</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">{{ user.avatar_initials }}</div>
+          <div style="flex:1;">
+            <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+            <div class="user-role">{{ user.get_role_display }}</div>
+          </div>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;color:rgba(255,255,255,0.5);"></i>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle icon-btn" onclick="document.getElementById('clinicSidebar').classList.toggle('open')"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+          <div>
+            <h2 class="page-title">{% block page_title %}Dashboard{% endblock %}</h2>
+            <div class="breadcrumb">{% block breadcrumb %}<span>{{ clinic.name|default:"Clinic" }}</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Overview</span>{% endblock %}</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search patients, appointments..."></div>
+          <button class="icon-btn" onclick="toggleTheme()"><i data-lucide="{% if request.user.dark_mode %}moon{% else %}sun{% endif %}" class="theme-icon" style="width:18px;height:18px;"></i></button>
+          <button class="icon-btn" style="position:relative;" onclick="showToast('No new notifications','info')"><i data-lucide="bell" style="width:18px;height:18px;"></i><span class="badge">3</span></button>
+        </div>
+      </header>
+      <main class="content fade-in">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</div>
+{% endblock %}

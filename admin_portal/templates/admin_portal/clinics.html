@@ -1,0 +1,33 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}Clinic Management - Smile Dental Admin{% endblock %}
+{% block page_title %}Clinic Management{% endblock %}
+{% block breadcrumb %}<span>Admin</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Clinics</span>{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div><h2 class="section-title">Clinic Management</h2><p class="section-subtitle">Oversee all clinic locations</p></div>
+  <button class="btn btn-primary btn-sm" onclick="openModal('New Clinic','<p>Clinic creation form</p>')"><i data-lucide="plus" style="width:16px;height:16px;"></i> Add Clinic</button>
+</div>
+<div class="filters" style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
+  <div class="search-box" style="width:300px;"><i data-lucide="search"></i><input type="text" placeholder="Search clinics..." style="width:100%;"></div>
+  <select class="filter-select"><option>All Status</option><option>Active</option><option>Maintenance</option><option>Closed</option></select>
+</div>
+{% for c in clinics %}
+<div class="clinic-card">
+  <div class="clinic-avatar"><i data-lucide="building-2" style="width:22px;height:22px;"></i></div>
+  <div class="clinic-info">
+    <div class="clinic-name">{{ c.name }}</div>
+    <div class="clinic-meta"><span><i data-lucide="map-pin" style="width:12px;height:12px;"></i> {{ c.address }}</span><span><i data-lucide="users" style="width:12px;height:12px;"></i> {{ c.patient_count }} patients</span></div>
+  </div>
+  <div class="clinic-stats">
+    <div class="clinic-stat"><div class="clinic-stat-value">{{ c.staff_count }}</div><div class="clinic-stat-label">Staff</div></div>
+    <div class="clinic-stat"><div class="clinic-stat-value">{{ c.revenue }}</div><div class="clinic-stat-label">Revenue</div></div>
+  </div>
+  <div><span class="badge {% if c.status == 'active' %}badge-success{% else %}badge-warning{% endif %}">{{ c.status }}</span></div>
+  <button class="icon-btn btn-sm" onclick="openModal('Edit Clinic','<p>Edit form for {{ c.name }}</p>')"><i data-lucide="more-horizontal" style="width:16px;height:16px;"></i></button>
+</div>
+{% empty %}
+<div class="empty-state">No clinics found</div>
+{% endfor %}
+{% endblock %}

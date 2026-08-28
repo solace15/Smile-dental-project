@@ -1,0 +1,18 @@
+{% load static %}
+{% extends "base.html" %}
+{% block title %}Smile Dental | Administration{% endblock %}
+{% block body %}
+<div class="auth-body">
+  <div class="auth-orb auth-orb-1"></div><div class="auth-orb auth-orb-2"></div>
+  <div class="auth-card">
+    <div class="auth-logo"><div class="auth-logo-icon"><img src="{% static 'patient/smile-mark.png' %}" alt=""></div><h1>Smile Dental</h1></div>
+    <p class="auth-subtitle">Secure administration access</p>
+    <form method="post" action="{% url 'accounts:admin_login' %}">
+      {% csrf_token %}
+      <div class="form-group"><label>Administrator name</label><input type="text" name="name" class="form-input" placeholder="Paul Kermu" required></div>
+      <div class="form-group"><label>Password</label><input type="password" name="password" class="form-input" placeholder="Enter your password" required></div>
+      <button type="submit" class="btn btn-primary" style="margin-top:.5rem;width:100%;"><i data-lucide="log-in" style="width:18px;height:18px;"></i> Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "clinic/base.html" %}
+
+{% block title %}Settings - Smile Dental Clinic{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block breadcrumb %}<span>Clinic</span><i data-lucide="chevron-right" style="width:14px;height:14px;"></i><span>Settings</span>{% endblock %}
+
+{% block content %}
+<div class="section-header"><div><h2 class="section-title">Settings</h2><p class="section-subtitle">Manage your clinic account and preferences</p></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+  <div class="glass-card">
+    <div class="settings-section"><div class="settings-section-title">Profile</div>
+      <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">Full Name</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Your display name</p></div><input type="text" class="form-input" value="{{ user.get_full_name|default:user.username }}" style="width:200px;"></div>
+      <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">Email</h4><p style="font-size:0.8rem;color:var(--text-secondary);">For notifications</p></div><input type="email" class="form-input" value="{{ user.email }}" style="width:200px;"></div>
+      <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">License Number</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Professional ID</p></div><input type="text" class="form-input" value="{{ user.license_number|default:'DDS-88421-NY' }}" style="width:200px;"></div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <div class="settings-section"><div class="settings-section-title">Notifications</div>
+      <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">Email Notifications</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Receive updates via email</p></div><button class="toggle {% if user.email_notifications %}active{% endif %}" onclick="this.classList.toggle('active')"></button></div>
+      <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">SMS Alerts</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Get urgent alerts via text</p></div><button class="toggle {% if user.sms_alerts %}active{% endif %}" onclick="this.classList.toggle('active')"></button></div>
+      <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">Appointment Reminders</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Remind patients of visits</p></div><button class="toggle {% if user.appointment_reminders %}active{% endif %}" onclick="this.classList.toggle('active')"></button></div>
+    </div>
+  </div>
+</div>
+<div class="glass-card" style="margin-top:1.5rem;">
+  <div class="settings-section"><div class="settings-section-title">Appearance</div>
+    <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">Dark Mode</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Toggle between light and dark themes</p></div><button class="toggle {% if request.user.dark_mode %}active{% endif %}" onclick="toggleTheme();this.classList.toggle('active')"></button></div>
+  </div>
+  <div class="settings-section"><div class="settings-section-title">Security</div>
+    <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">Two-Factor Authentication</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Add an extra layer of security</p></div><button class="btn btn-sm btn-secondary" onclick="showToast('2FA setup initiated','info')">Enable</button></div>
+    <div class="setting-row"><div class="setting-info"><h4 style="font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;">Change Password</h4><p style="font-size:0.8rem;color:var(--text-secondary);">Update your account password</p></div><button class="btn btn-sm btn-secondary" onclick="openModal('Change Password','<div class=\'form-group\'><label>Current Password</label><input type=\'password\' class=\'form-input\'></div><div class=\'form-group\'><label>New Password</label><input type=\'password\' class=\'form-input\'></div>')">Update</button></div>
+  </div>
+</div>
+{% endblock %}
